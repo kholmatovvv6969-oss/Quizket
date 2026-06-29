@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyBlast – Learn & Compete</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="page-landing" class="page active">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">StudyBlast</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('page-login')">Log In</a>
+      <button class="btn-primary" onclick="showPage('page-signup')">Sign Up Free</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🎮 Study. Play. Win.</div>
+      <h1 class="hero-title">Learning is<br/><span class="gradient-text">a Superpower</span></h1>
+      <p class="hero-sub">Create study sets, share with friends, assign as homework, and compete in real-time games. Flash cards but make it epic.</p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-lg" onclick="showPage('page-signup')">Start for Free</button>
+        <button class="btn-ghost btn-lg" onclick="joinGame()">
+          <i class="fa fa-gamepad"></i> Join a Game
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12K+</strong><span>Study Sets</span></div>
+        <div class="stat"><strong>80K+</strong><span>Players</span></div>
+        <div class="stat"><strong>200+</strong><span>Schools</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc1">
+        <div class="fc-icon">🧠</div>
+        <div class="fc-text">Neurons firing!</div>
+      </div>
+      <div class="floating-card fc2">
+        <div class="fc-icon">🔥</div>
+        <div class="fc-text">7-day streak</div>
+      </div>
+      <div class="floating-card fc3">
+        <div class="fc-icon">⭐</div>
+        <div class="fc-text">Top of class</div>
+      </div>
+      <div class="blook-showcase">
+        <div class="blook-item" style="--c:#6C63FF">🦊</div>
+        <div class="blook-item" style="--c:#FF6584">🐼</div>
+        <div class="blook-item" style="--c:#43D9B8">🦋</div>
+        <div class="blook-item" style="--c:#FFB347">🐸</div>
+        <div class="blook-item" style="--c:#FF6B6B">🦁</div>
+        <div class="blook-item" style="--c:#4ECDC4">🐙</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <h2 class="section-title">Everything you need to<br/><span class="gradient-text">crush your studies</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Create Study Sets</h3>
+        <p>Build flashcard sets with terms and definitions. Import from CSV or type it in — done in minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Assign as Homework</h3>
+        <p>Send sets to friends or students with a simple link. They practice, you track their progress.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕹️</div>
+        <h3>Host Live Games</h3>
+        <p>Run real-time quiz battles. Pick a mode, share the code, and watch the leaderboard light up.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Track Progress</h3>
+        <p>See who's practiced, who's struggling, accuracy rates per question. Real insights, instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Question Generator</h3>
+        <p>Paste any text, get 20 quiz questions in seconds. Powered by AI so you barely have to type.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Blooks & Trophies</h3>
+        <p>Unlock cute avatars called Blooks by winning games and hitting study milestones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">⚡ StudyBlast</div>
+    <p>Made for learners, by learners.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page">
+  <div class="auth-wrapper">
+    <div class="auth-side">
+      <div class="auth-brand" onclick="showPage('page-landing')">
+        <span class="logo-icon">⚡</span> StudyBlast
+      </div>
+      <h2>Welcome back!</h2>
+      <p>Pick up where you left off.</p>
+    </div>
+    <div class="auth-form-box">
+      <h3>Log In</h3>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••"/>
+      </div>
+      <button class="btn-primary btn-full" onclick="doLogin()">Log In</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('page-signup')">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SIGNUP PAGE ===== -->
+<div id="page-signup" class="page">
+  <div class="auth-wrapper">
+    <div class="auth-side">
+      <div class="auth-brand" onclick="showPage('page-landing')">
+        <span class="logo-icon">⚡</span> StudyBlast
+      </div>
+      <h2>Join StudyBlast</h2>
+      <p>Free forever. No credit card needed.</p>
+    </div>
+    <div class="auth-form-box">
+      <h3>Create Account</h3>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signup-username" placeholder="StudyNinja99"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="you@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-pass" placeholder="Min 6 characters"/>
+      </div>
+      <button class="btn-primary btn-full" onclick="doSignup()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('page-login')">Log In</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="page-dashboard" class="page">
+  <!-- Top Nav -->
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="showPage('page-dashboard')">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">StudyBlast</span>
+    </div>
+    <div class="app-nav-center">
+      <input class="nav-search" type="text" placeholder="🔍  Search sets, topics..."/>
+    </div>
+    <div class="app-nav-right">
+      <button class="btn-primary btn-sm" onclick="showPage('page-create-set')">
+        <i class="fa fa-plus"></i> Create Set
+      </button>
+      <div class="user-avatar-btn" onclick="toggleUserMenu()" id="avatar-btn">
+        <span id="avatar-letter">U</span>
+      </div>
+      <div class="user-menu" id="user-menu">
+        <div class="user-menu-header">
+          <strong id="menu-username">User</strong>
+          <small id="menu-email">user@email.com</small>
+        </div>
+        <hr/>
+        <a href="#" onclick="showSection('my-sets')"><i class="fa fa-layer-group"></i> My Sets</a>
+        <a href="#" onclick="showSection('my-stats')"><i class="fa fa-chart-line"></i> My Stats</a>
+        <a href="#" onclick="showSection('blooks')"><i class="fa fa-paw"></i> My Blooks</a>
+        <hr/>
+        <a href="#" onclick="doLogout()" class="logout-link"><i class="fa fa-sign-out-alt"></i> Log Out</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar + Content -->
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">MENU</div>
+        <a class="sidebar-link active" data-section="home" onclick="showSection('home')">
+          <i class="fa fa-home"></i> Home
+        </a>
+        <a class="sidebar-link" data-section="my-sets" onclick="showSection('my-sets')">
+          <i class="fa fa-layer-group"></i> My Sets
+        </a>
+        <a class="sidebar-link" data-section="discover" onclick="showSection('discover')">
+          <i class="fa fa-compass"></i> Discover
+        </a>
+        <a class="sidebar-link" data-section="host-game" onclick="showSection('host-game')">
+          <i class="fa fa-gamepad"></i> Host Game
+        </a>
+        <a class="sidebar-link" data-section="blooks" onclick="showSection('blooks')">
+          <i class="fa fa-paw"></i> Blooks
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">ACCOUNT</div>
+        <a class="sidebar-link" data-section="my-stats" onclick="showSection('my-stats')">
+          <i class="fa fa-chart-line"></i> My Stats
+        </a>
+        <a class="sidebar-link" onclick="doLogout()">
+          <i class="fa fa-sign-out-alt"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <main class="app-main" id="app-main">
+      <!-- HOME SECTION -->
+      <div id="section-home" class="section active">
+        <div class="section-header">
+          <h2>Welcome back, <span id="dash-username">Player</span>! 👋</h2>
+          <p>What are we studying today?</p>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="quick-actions">
+          <div class="qa-card" onclick="showPage('page-create-set')">
+            <div class="qa-icon">✏️</div>
+            <div>
+              <strong>Create Set</strong>
+              <p>Build a new flashcard set</p>
+            </div>
+          </div>
+          <div class="qa-card" onclick="showSection('host-game')">
+            <div class="qa-icon">🎮</div>
+            <div>
+              <strong>Host Game</strong>
+              <p>Run a live quiz battle</p>
+            </div>
+          </div>
+          <div class="qa-card" onclick="joinGame()">
+            <div class="qa-icon">🚀</div>
+            <div>
+              <strong>Join Game</strong>
+              <p>Enter a game code</p>
+            </div>
+          </div>
+          <div class="qa-card" onclick="showSection('my-stats')">
+            <div class="qa-icon">📊</div>
+            <div>
+              <strong>My Stats</strong>
+              <p>See your progress</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Sets -->
+        <div class="subsection">
+          <div class="subsection-header">
+            <h3>Recent Sets</h3>
+            <a href="#" onclick="showSection('my-sets')">View all →</a>
+          </div>
+          <div class="sets-grid" id="recent-sets-grid"></div>
+        </div>
+
+        <!-- Streaks & Achievements -->
+        <div class="subsection">
+          <h3>Your Achievements</h3>
+          <div class="achievements-row" id="achievements-row"></div>
+        </div>
+      </div>
+
+      <!-- MY SETS SECTION -->
+      <div id="section-my-sets" class="section">
+        <div class="section-header">
+          <h2>My Sets</h2>
+          <button class="btn-primary" onclick="showPage('page-create-set')"><i class="fa fa-plus"></i> New Set</button>
+        </div>
+        <div class="sets-filter-bar">
+          <input type="text" placeholder="🔍 Filter sets..." id="sets-filter" oninput="filterSets()"/>
+          <select id="sets-sort" onchange="filterSets()">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+        <div class="sets-grid" id="my-sets-grid"></div>
+        <div class="empty-state" id="my-sets-empty" style="display:none">
+          <div class="empty-icon">📚</div>
+          <h3>No sets yet</h3>
+          <p>Create your first set and start learning!</p>
+          <button class="btn-primary" onclick="showPage('page-create-set')">Create Set</button>
+        </div>
+      </div>
+
+      <!-- DISCOVER SECTION -->
+      <div id="section-discover" class="section">
+        <div class="section-header">
+          <h2>Discover Sets</h2>
+          <p>Find sets made by the community</p>
+        </div>
+        <div class="discover-tags">
+          <span class="tag active">All</span>
+          <span class="tag">Science</span>
+          <span class="tag">Math</span>
+          <span class="tag">History</span>
+          <span class="tag">Languages</span>
+          <span class="tag">Geography</span>
+        </div>
+        <div class="sets-grid" id="discover-grid"></div>
+      </div>
+
+      <!-- HOST GAME SECTION -->
+      <div id="section-host-game" class="section">
+        <div class="section-header">
+          <h2>Host a Game</h2>
+          <p>Pick a set and a game mode, then share the code with players</p>
+        </div>
+        <div class="host-game-layout">
+          <div class="host-step">
+            <div class="host-step-num">1</div>
+            <h3>Pick Your Set</h3>
+            <div id="host-sets-list" class="host-sets-list"></div>
+          </div>
+          <div class="host-step">
+            <div class="host-step-num">2</div>
+            <h3>Choose a Game Mode</h3>
+            <div class="game-modes-grid">
+              <div class="game-mode-card selected" data-mode="classic">
+                <div class="gm-icon">⚡</div>
+                <strong>Classic</strong>
+                <p>Answer fast, earn points. Leaderboard updates live.</p>
+              </div>
+              <div class="game-mode-card" data-mode="battle">
+                <div class="gm-icon">⚔️</div>
+                <strong>Battle Royale</strong>
+                <p>Last player standing wins. Miss = lose a life.</p>
+              </div>
+              <div class="game-mode-card" data-mode="tower">
+                <div class="gm-icon">🏰</div>
+                <strong>Tower Defense</strong>
+                <p>Answer correctly to defend your tower.</p>
+              </div>
+              <div class="game-mode-card" data-mode="gold">
+                <div class="gm-icon">💰</div>
+                <strong>Gold Rush</strong>
+                <p>Steal gold from others. Fastest answer, biggest haul.</p>
+              </div>
+            </div>
+          </div>
+          <div class="host-step">
+            <div class="host-step-num">3</div>
+            <h3>Start & Share Code</h3>
+            <button class="btn-primary btn-lg" onclick="startHostGame()">
+              <i class="fa fa-play"></i> Generate Game Code
+            </button>
+            <div class="game-code-display" id="game-code-display" style="display:none">
+              <p>Share this code with players:</p>
+              <div class="big-code" id="big-code"></div>
+              <button class="btn-ghost" onclick="copyGameCode()"><i class="fa fa-copy"></i> Copy Code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOOKS SECTION -->
+      <div id="section-blooks" class="section">
+        <div class="section-header">
+          <h2>My Blooks</h2>
+          <p>Collect avatars by winning games and hitting milestones</p>
+        </div>
+        <div class="blooks-info-bar">
+          <span>🪙 <strong id="blook-coins">0</strong> Coins</span>
+          <span>🔓 <strong id="blook-unlocked">3</strong> / 18 Unlocked</span>
+        </div>
+        <div class="blooks-grid" id="blooks-grid"></div>
+      </div>
+
+      <!-- MY STATS SECTION -->
+      <div id="section-my-stats" class="section">
+        <div class="section-header">
+          <h2>My Stats</h2>
+          <p>Track your learning journey</p>
+        </div>
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-val" id="stat-streak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-val" id="stat-correct">0</div>
+            <div class="stat-label">Correct Answers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎮</div>
+            <div class="stat-val" id="stat-games">0</div>
+            <div class="stat-label">Games Played</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-val" id="stat-wins">0</div>
+            <div class="stat-label">Games Won</div>
+          </div>
+        </div>
+        <div class="accuracy-bar-section">
+          <h3>Accuracy Rate</h3>
+          <div class="accuracy-bar">
+            <div class="accuracy-fill" id="accuracy-fill" style="width: 0%"></div>
+          </div>
+          <p id="accuracy-label">0% correct across all sessions</p>
+        </div>
+        <div class="recent-activity">
+          <h3>Recent Activity</h3>
+          <div id="activity-list" class="activity-list">
+            <p class="empty-hint">No activity yet. Play a game or study a set!</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== CREATE SET PAGE ===== -->
+<div id="page-create-set" class="page">
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="showPage('page-dashboard')">
+      <span class="logo-icon">⚡</span><span class="logo-text">StudyBlast</span>
+    </div>
+    <div class="app-nav-right">
+      <button class="btn-ghost" onclick="showPage('page-dashboard')">Cancel</button>
+      <button class="btn-primary" onclick="saveSet()">Save Set</button>
+    </div>
+  </nav>
+  <div class="create-set-body">
+    <div class="create-set-header">
+      <input type="text" id="set-title" class="set-title-input" placeholder="Set title (e.g. Chapter 4 Biology)"/>
+      <textarea id="set-description" class="set-desc-input" placeholder="Description (optional)"></textarea>
+      <div class="set-options-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="set-public" checked/>
+          <span class="toggle-track"></span>
+          Public set
+        </label>
+        <button class="btn-ghost btn-sm" onclick="importCSV()"><i class="fa fa-upload"></i> Import CSV</button>
+        <button class="btn-ghost btn-sm" onclick="generateAI()"><i class="fa fa-robot"></i> AI Generate</button>
+      </div>
+    </div>
+    <div id="cards-container" class="cards-container"></div>
+    <button class="add-card-btn" onclick="addCard()">
+      <i class="fa fa-plus"></i> Add Card
+    </button>
+  </div>
+</div>
+
+<!-- ===== PLAY PAGE ===== -->
+<div id="page-play" class="page">
+  <nav class="app-nav play-nav">
+    <div class="nav-logo">⚡ StudyBlast</div>
+    <div class="play-nav-info">
+      <span id="play-set-name">Set Name</span>
+      <span class="play-mode-badge" id="play-mode-badge">Flashcards</span>
+    </div>
+    <button class="btn-ghost btn-sm" onclick="showPage('page-dashboard')">Exit</button>
+  </nav>
+  <div class="play-body">
+    <div class="play-progress-bar">
+      <div class="play-progress-fill" id="play-progress-fill" style="width:0%"></div>
+    </div>
+    <div class="play-mode-selector">
+      <button class="play-mode-btn active" data-mode="flashcard" onclick="setPlayMode('flashcard')">🃏 Flashcards</button>
+      <button class="play-mode-btn" data-mode="quiz" onclick="setPlayMode('quiz')">❓ Quiz</button>
+      <button class="play-mode-btn" data-mode="match" onclick="setPlayMode('match')">🔗 Match</button>
+      <button class="play-mode-btn" data-mode="write" onclick="setPlayMode('write')">✍️ Write</button>
+    </div>
+
+    <!-- FLASHCARD MODE -->
+    <div id="play-flashcard" class="play-panel active">
+      <div class="flashcard-counter" id="fc-counter">1 / 1</div>
+      <div class="flashcard-container" onclick="flipCard()">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-back" id="fc-back"></div>
+        </div>
+      </div>
+      <p class="fc-hint">Click card to flip</p>
+      <div class="fc-controls">
+        <button class="btn-ghost" onclick="prevCard()"><i class="fa fa-arrow-left"></i> Prev</button>
+        <button class="btn-ghost" onclick="markForgot()">😕 Forgot</button>
+        <button class="btn-primary" onclick="markKnow()">✅ Know It</button>
+        <button class="btn-ghost" onclick="nextCard()">Next <i class="fa fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- QUIZ MODE -->
+    <div id="play-quiz" class="play-panel">
+      <div class="quiz-question-box">
+        <div class="quiz-q-num" id="quiz-q-num">Q1</div>
+        <div class="quiz-question" id="quiz-question">Question goes here</div>
+      </div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+
+    <!-- MATCH MODE -->
+    <div id="play-match" class="play-panel">
+      <div class="match-instructions">Match each term to its definition. Click a term, then click its match!</div>
+      <div class="match-grid" id="match-grid"></div>
+      <div class="match-result" id="match-result"></div>
+    </div>
+
+    <!-- WRITE MODE -->
+    <div id="play-write" class="play-panel">
+      <div class="write-q-box">
+        <div class="write-prompt" id="write-prompt">Type the definition for:</div>
+        <div class="write-term" id="write-term"></div>
+      </div>
+      <input type="text" class="write-input" id="write-input" placeholder="Type your answer..."/>
+      <button class="btn-primary" onclick="checkWrite()">Check Answer</button>
+      <div class="write-feedback" id="write-feedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JOIN GAME MODAL ===== -->
+<div class="modal-overlay" id="join-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('join-modal')">✕</button>
+    <h3>Join a Game</h3>
+    <p>Enter the 6-digit code from your host</p>
+    <input type="text" id="join-code-input" class="big-input" placeholder="e.g. 482901" maxlength="6"/>
+    <input type="text" id="join-name-input" class="big-input" placeholder="Your nickname"/>
+    <button class="btn-primary btn-full" onclick="submitJoinGame()">Join Now!</button>
+  </div>
+</div>
+
+<!-- ===== SET OPTIONS MODAL ===== -->
+<div class="modal-overlay" id="set-options-modal">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('set-options-modal')">✕</button>
+    <h3 id="set-options-title">Set Options</h3>
+    <div class="set-options-menu">
+      <button class="set-opt-btn" onclick="playSet()">
+        <i class="fa fa-play"></i> Play / Study
+      </button>
+      <button class="set-opt-btn" onclick="assignSet()">
+        <i class="fa fa-paper-plane"></i> Assign (Share Link)
+      </button>
+      <button class="set-opt-btn" onclick="copySetLink()">
+        <i class="fa fa-link"></i> Copy Link
+      </button>
+      <button class="set-opt-btn" onclick="editSet()">
+        <i class="fa fa-pen"></i> Edit Set
+      </button>
+      <button class="set-opt-btn danger" onclick="deleteSet()">
+        <i class="fa fa-trash"></i> Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI GENERATE MODAL ===== -->
+<div class="modal-overlay" id="ai-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ai-modal')">✕</button>
+    <h3>🤖 AI Question Generator</h3>
+    <p>Paste any text and we'll generate flashcard questions from it.</p>
+    <textarea id="ai-input-text" class="big-textarea" placeholder="Paste your notes, textbook excerpts, or any text here..."></textarea>
+    <div class="ai-options-row">
+      <label>Questions to generate:
+        <input type="number" id="ai-count" value="10" min="3" max="30" style="width:60px;margin-left:8px"/>
+      </label>
+    </div>
+    <button class="btn-primary btn-full" onclick="runAIGenerate()">
+      <i class="fa fa-magic"></i> Generate Cards
+    </button>
+    <div id="ai-loading" style="display:none;text-align:center;padding:1rem">
+      <i class="fa fa-spinner fa-spin"></i> Generating...
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
